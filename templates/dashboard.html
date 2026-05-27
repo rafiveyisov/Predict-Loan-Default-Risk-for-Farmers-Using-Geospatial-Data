@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>Agro-Loan Field Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="card shadow border-0 mb-4">
+                    <div class="card-body bg-dark text-white rounded-top p-4 text-center">
+                        <h2 class="fw-bold">🌾 AGRO-LOAN RISK DASHBOARD</h2>
+                        <p class="text-secondary mb-0">Sahə Agentləri və Kredit Mütəxəssisləri üçün Süni İntellekt Dəstəkli Risk Analizi</p>
+                    </div>
+                    <div class="card-body p-4 bg-white rounded-bottom">
+                        <form action="/search" method="post" class="row g-3 justify-content-center">
+                            <div class="col-md-6">
+                                <input type="text" name="enterprise_id" class="form-control form-control-lg text-center" placeholder="Fermer ID daxil edin (Məs: ENT0001)" required>
+                            </div>
+                            <div class="col-md-2">
+                                <button type="submit" class="btn btn-primary btn-lg w-100">Analiz Et</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                {% if error %}
+                <div class="alert alert-danger text-center shadow-sm fw-bold">{{ error }}</div>
+                {% endif %}
+
+                {% if farmer %}
+                <div class="row g-4">
+                    <div class="col-12">
+                        <div class="card border-0 shadow-sm text-center p-4 bg-white">
+                            <h4 class="text-muted fw-semibold">🎯 Sistem Risk Qiymətləndirilməsi</h4>
+                            <div class="my-2">
+                                <span class="badge bg-{{ farmer.badge_color }} px-5 py-3 fs-3 shadow-sm rounded-pill">
+                                    {{ farmer.risk_prediction }} RİSK
+                                </span>
+                            </div>
+                            <p class="text-secondary mt-2 mb-0">Model Əminlik Dərəcəsi: <strong class="text-dark">%{{ farmer.confidence }}</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow-sm h-100 bg-white">
+                            <div class="card-header bg-primary text-white fw-bold">📍 Coğrafi və Peyk Analitikası</div>
+                            <div class="card-body">
+                                <table class="table table-hover mb-0">
+                                    <tr><td><strong>Region / Rayon:</strong></td><td class="text-end">{{ farmer.region }} / {{ farmer.district }}</td></tr>
+                                    <tr><td><strong>Koordinat (Lon / Lat):</strong></td><td class="text-end">{{ farmer.lon }} / {{ farmer.lat }}</td></tr>
+                                    <tr><td><strong>⛰️ Hündürlük (Rasterio):</strong></td><td class="text-end">{{ farmer.elevation }} metr</td></tr>
+                                    <tr><td><strong>🛰️ Yaşıllıq İndeksi (NDVI):</strong></td><td class="text-end text-success fw-bold">{{ farmer.ndvi }}</td></tr>
+                                    <tr><td><strong>🛣️ Topdansatış Bazarına Məsafə:</strong></td><td class="text-end">{{ farmer.market_dist }} km</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow-sm h-100 bg-white">
+                            <div class="card-header bg-success text-white fw-bold">💰 Maliyyə və İqlim Profili</div>
+                            <div class="card-body">
+                                <table class="table table-hover mb-0">
+                                    <tr><td><strong>Milli Mənfəət:</strong></td><td class="text-end text-primary fw-bold">{{ farmer.profit }} AZN</td></tr>
+                                    <tr><td><strong>🏦 İstənilən Kredit Məbləği:</strong></td><td class="text-end">{{ farmer.loan }} AZN</td></tr>
+                                    <tr><td><strong>🌧️ İllik Yağıntı / Temp:</strong></td><td class="text-end">{{ farmer.rainfall }} mm / {{ farmer.temp }}°C</td></tr>
+                                    <tr><td><strong>☀️ Quraqlıq İndeksi:</strong></td><td class="text-end text-danger">{{ farmer.drought }}</td></tr>
+                                    <tr><td><strong>Gəlir / Xərc:</strong></td><td class="text-end text-muted">{{ farmer.revenue }} / {{ farmer.expenses }} AZN</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

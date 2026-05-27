@@ -1,0 +1,42 @@
+# --- Python Cache və Müvəqqəti Fayllar ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.elc
+.Python
+env/
+venv/
+mlenv/
+.env
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+
+# --- Jupyter Notebook Kəşləri ---
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+.trash
+.jupyter
+
+# --- OS (Əməliyyat Sistemi) Faylları ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# --- IDE və Editor Parametrləri ---
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# --- Layihəyə Özəl Müvəqqəti Raster Faylları ---
+# Rasterio-nun kod daxilində yaradıb sildiyi müvəqqəti .tif faylları təhlükəsizlik üçün bura əlavə edilir
+ndvi_map.tif
+elevation_map.tif
